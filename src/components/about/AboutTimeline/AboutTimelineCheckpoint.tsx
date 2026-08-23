@@ -22,7 +22,8 @@ export default function AboutTimelineCheckpoint({
   className
 }: TimelineCheckpointProps) {
   return (
-    <article 
+    <article
+      id={id}
       className={`${styles.story} ${styles[className]} story`} 
       data-progress={progress}
     >

@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Project handoff and documentation
+
+Start every new Codex chat with these files, in order:
+
+1. [`docs/current-handoff.md`](docs/current-handoff.md) — current objective, working paths, non-negotiable decisions, and the exact next action.
+2. [`docs/model-status.md`](docs/model-status.md) — authoritative per-model frame, video, integration, and approval status.
+3. [`docs/signature-orbit-prompt-library.md`](docs/signature-orbit-prompt-library.md) — locked still-frame prompt system.
+4. [`docs/signature-model-generation-playbook.md`](docs/signature-model-generation-playbook.md) — paid motion generation, QA, stitching, and web-delivery method.
+5. [`docs/project-log.md`](docs/project-log.md) — chronological provenance, including rejected experiments and user reversals.
+
+`AGENTS.md` contains the repository-wide working rules that Codex should load automatically when this repository is the primary project folder.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

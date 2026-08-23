@@ -1,0 +1,566 @@
+.page {
+  --bone: #f2eee5;
+  --ink: #10100e;
+  --gold: #c2a56f;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0c0a;
+  color: var(--bone);
+  font-family: "Helvetica Neue", "Avenir Next", Arial, sans-serif;
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 0 clamp(24px, 4vw, 68px);
+  border-bottom: 1px solid rgba(242, 238, 229, 0.18);
+  background: linear-gradient(180deg, rgba(5, 7, 6, 0.54), rgba(5, 7, 6, 0));
+}
+
+.brand {
+  width: fit-content;
+  display: inline-flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  line-height: 1;
+}
+
+.brandDescriptor {
+  margin-top: 7px;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  opacity: 0.7;
+}
+
+.desktopNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(17px, 1.9vw, 31px);
+}
+
+.desktopNavigation a {
+  position: relative;
+  padding: 12px 0;
+  color: rgba(242, 238, 229, 0.74);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: color 240ms ease;
+}
+
+.desktopNavigation a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desktopNavigation a:hover,
+.desktopNavigation a:focus-visible,
+.desktopNavigation .activeNavigationLink {
+  color: var(--bone);
+}
+
+.desktopNavigation a:hover::after,
+.desktopNavigation a:focus-visible::after,
+.desktopNavigation .activeNavigationLink::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.enquireLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 15px 11px 18px;
+  border: 1px solid rgba(242, 238, 229, 0.42);
+  border-radius: 999px;
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 250ms ease, background-color 250ms ease, border-color 250ms ease;
+}
+
+.enquireLink:hover,
+.enquireLink:focus-visible {
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menuButton span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  margin: 6px auto;
+  background: currentColor;
+}
+
+.introduction {
+  position: absolute;
+  top: clamp(112px, 14vh, 154px);
+  right: 0;
+  left: 0;
+  z-index: 15;
+  width: min(790px, calc(100vw - 44px));
+  margin: 0 auto;
+  text-align: center;
+  pointer-events: none;
+}
+
+.overline {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(242, 238, 229, 0.68);
+}
+
+.introduction h1 {
+  margin-top: 14px;
+  font-size: clamp(44px, 6.4vw, 88px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+}
+
+.introCopy {
+  max-width: 590px;
+  margin: 18px auto 0;
+  color: rgba(242, 238, 229, 0.7);
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.paths {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.path {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bone);
+  text-decoration: none;
+  outline-offset: -3px;
+}
+
+.path:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+.imageLayer,
+.pathImage,
+.signatureWash,
+.bespokeWash {
+  position: absolute;
+  inset: 0;
+}
+
+.imageLayer {
+  will-change: transform;
+}
+
+.pathImage {
+  object-fit: cover;
+}
+
+.signaturePath .pathImage {
+  object-position: 56% center;
+}
+
+.bespokePath .pathImage {
+  object-position: 58% center;
+}
+
+.signatureWash {
+  background:
+    linear-gradient(180deg, rgba(6, 11, 9, 0.64) 0%, rgba(7, 17, 13, 0.33) 40%, rgba(5, 11, 8, 0.88) 100%),
+    linear-gradient(90deg, rgba(5, 17, 12, 0.28), rgba(3, 8, 6, 0.58));
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bespokeWash {
+  background:
+    linear-gradient(180deg, rgba(20, 18, 14, 0.59) 0%, rgba(21, 18, 13, 0.3) 40%, rgba(15, 13, 10, 0.86) 100%),
+    linear-gradient(90deg, rgba(25, 20, 14, 0.54), rgba(26, 22, 16, 0.18));
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page[data-intent="signature"] .signatureWash,
+.page[data-intent="bespoke"] .bespokeWash {
+  opacity: 0.72;
+}
+
+.page[data-intent="signature"] .bespokePath,
+.page[data-intent="bespoke"] .signaturePath {
+  opacity: 0.78;
+}
+
+.path {
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pathContent {
+  position: absolute;
+  z-index: 5;
+  right: clamp(28px, 5vw, 76px);
+  bottom: clamp(34px, 7vh, 78px);
+  left: clamp(28px, 5vw, 76px);
+  will-change: transform;
+}
+
+.pathNumber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  color: rgba(242, 238, 229, 0.66);
+}
+
+.pathNumber span {
+  color: var(--gold);
+}
+
+.pathContent h2 {
+  margin-top: 13px;
+  font-size: clamp(43px, 5vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.052em;
+  line-height: 0.96;
+}
+
+.pathDescription {
+  max-width: 440px;
+  margin-top: 16px;
+  color: rgba(242, 238, 229, 0.71);
+  font-size: clamp(12px, 1.05vw, 15px);
+  line-height: 1.55;
+}
+
+.pathAction {
+  position: relative;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(24px, 4vh, 38px);
+  padding-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pathAction::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.path:hover .pathAction::after,
+.path:focus-visible .pathAction::after {
+  transform: scaleX(1);
+}
+
+.actionArrow {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.seam {
+  position: absolute;
+  z-index: 10;
+  top: 82px;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(242, 238, 229, 0.06), rgba(242, 238, 229, 0.5), rgba(242, 238, 229, 0.16));
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.transitionVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  transform-origin: left;
+}
+
+.signatureVeil {
+  background: #07110d;
+}
+
+.bespokeVeil {
+  background: #e9e2d6;
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  padding: 24px;
+  background: #0b0d0b;
+  color: var(--bone);
+}
+
+.menuTopLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(242, 238, 229, 0.2);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.menuTopLine button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.mobileNavigation {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 74px);
+  padding: 30px 4vw;
+}
+
+.mobileNavigation a {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(30px, 8vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.mobileNavigation a span {
+  width: 24px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 1180px) {
+  .header {
+    grid-template-columns: 120px 1fr 120px;
+    padding-inline: 28px;
+  }
+
+  .desktopNavigation {
+    gap: 16px;
+  }
+
+  .desktopNavigation a {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 940px) {
+  .header {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .desktopNavigation,
+  .enquireLink {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+    color: var(--bone);
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    min-height: 100svh;
+    overflow-y: auto;
+  }
+
+  .header {
+    position: fixed;
+    min-height: 68px;
+    padding-inline: 20px;
+    background: linear-gradient(180deg, rgba(5, 7, 6, 0.72), rgba(5, 7, 6, 0));
+  }
+
+  .brandName {
+    font-size: 17px;
+  }
+
+  .brandDescriptor {
+    font-size: 6px;
+  }
+
+  .introduction {
+    position: absolute;
+    top: 90px;
+    width: calc(100vw - 36px);
+    text-align: left;
+  }
+
+  .introduction h1 {
+    max-width: 440px;
+    margin-top: 10px;
+    font-size: clamp(39px, 12.5vw, 62px);
+  }
+
+  .introCopy {
+    max-width: 460px;
+    margin: 12px 0 0;
+    font-size: 12px;
+  }
+
+  .paths {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(420px, 54svh));
+    padding-top: 210px;
+    background: #07100c;
+  }
+
+  .pathContent {
+    right: 22px;
+    bottom: 28px;
+    left: 22px;
+  }
+
+  .pathContent h2 {
+    font-size: clamp(45px, 15vw, 66px);
+  }
+
+  .pathDescription {
+    max-width: 390px;
+    font-size: 12px;
+  }
+
+  .pathAction {
+    margin-top: 22px;
+  }
+
+  .seam {
+    display: none;
+  }
+
+  .signaturePath .pathImage {
+    object-position: 54% center;
+  }
+
+  .bespokePath .pathImage {
+    object-position: center;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 761px) {
+  .introduction {
+    top: 96px;
+  }
+
+  .introduction h1 {
+    font-size: clamp(42px, 5.3vw, 70px);
+  }
+
+  .introCopy {
+    margin-top: 11px;
+  }
+
+  .pathContent {
+    bottom: 28px;
+  }
+
+  .pathContent h2 {
+    font-size: clamp(42px, 4.4vw, 62px);
+  }
+
+  .pathDescription {
+    margin-top: 10px;
+  }
+
+  .pathAction {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path,
+  .signatureWash,
+  .bespokeWash,
+  .pathAction::after {
+    transition-duration: 1ms;
+  }
+}

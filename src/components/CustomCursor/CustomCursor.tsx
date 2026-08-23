@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect, useState, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import styles from './CustomCursor.module.css';
 
 export default function CustomCursor() {
+  const pathname = usePathname();
+  const usesNativeCursor = pathname.startsWith('/models');
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [delayedPosition, setDelayedPosition] = useState({ x: -100, y: -100 });
   
   const requestRef = useRef<number>(0);
 
   useEffect(() => {
+    if (usesNativeCursor) {
+      document.body.style.cursor = '';
+      return;
+    }
+
     // Hide default cursor globally
     document.body.style.cursor = 'none';
     
@@ -49,7 +57,11 @@ export default function CustomCursor() {
       document.body.style.cursor = '';
       document.head.removeChild(style);
     };
-  }, [position]);
+  }, [position, usesNativeCursor]);
+
+  if (usesNativeCursor) {
+    return null;
+  }
 
   return (
     <>
