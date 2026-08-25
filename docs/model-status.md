@@ -1,6 +1,6 @@
 # OKNO Signature Models — Authoritative Status
 
-Updated: 2026-08-24
+Updated: 2026-08-25
 Authority: current source code and local assets, with `docs/project-log.md` as provenance
 
 ## Status vocabulary
@@ -21,6 +21,20 @@ Authority: current source code and local assets, with `docs/project-log.md` as p
 | Tengo | Integrated; company-GLB-derived geometry and generated surface treatment | `public/models/tengo/video/tengo-360-scroll-1080p-48fps.mp4` | `public/models/tengo/blender-accurate/styled-imagen-final-1080p/tengo-a000-roof-final-1920x1080.png` | Five optimized company renders | Preserve current media; generated fine facade details remain prototype art direction |
 | Trib | Integrated; clean-geometry V2 accepted | `public/models/trib/video/trib-360-scroll-1080p-48fps.mp4` | `public/models/trib/orbit-keyframes-smoked-amber-clean-geometry-v2-1080p/trib-a00.png` | Five real company renders | Preserve fixed three-tread stair, opaque roof planes, and clean prop-free rear |
 | Octapod | Integrated 360-degree stitch at explicit user direction | `public/models/octapod/video/octapod-360-scroll-1080p-24fps-scrub.mp4` | `public/models/octapod/orbit-keyframes-muted-aubergine-geometry-v2-1080p/octapod-a00.png` | Five real company renders: exterior, two bedroom interiors, landscape, and cutaway | Latest five-view Half 01 retains a known forced-panel defect; preserve the superseded partial and full provenance |
+
+## Active Bespoke implementation
+
+- `/models/bespoke` is now an integrated structural prototype, separate from `/models/signature` and reached through `Models / Bespoke` navigation.
+- The opening comparison places Signature and Bespoke side by side and gives Bespoke the antique-gold emphasis. The former metadata rows and redundant Input/Design/Outcome block are removed.
+- The main narrative is a pinned four-stage vertical scrollytelling sequence: `Land → Brief → Architecture → Original home`. The chapter stack travels through a fixed focus point while a contained architectural frame crossfades beside it.
+- Journey motion is compositor-driven through Motion values and one damped spring. Scroll no longer polls or re-renders the page continuously; chapter position/opacity/scale, vertical progress, and image opacity/scale remain synchronized, while React updates only at the four narrative boundaries.
+- The hero, editorial, comparison, and journey surround use a warm light-paper palette with a restrained brown mineral grain. The black Signature card, cinematic framed imagery, and antique-gold Bespoke/enquiry surfaces preserve the hierarchy and contrast.
+- The page ends with a gold `Share your land and brief` handoff to `/enquiry`.
+- The `/enquiry` handoff is now an image-led editorial form with three unnumbered accessible pill tabs placed only above the form column. The live unnumbered `Land → Brief → Proposition` caption reuses the tactile Bespoke brief image, and every fillable input/select is a compact 48 px pill. Switching enquiry types performs one long 115%-width horizontal form-deck slide over 780 ms; the former per-field vertical reveal, right-side title, progress counter, supporting copy, and routing note are removed. Reduced motion switches instantly. The process image uses a coordinated soft radius, and the former unverified one-working-day response promise remains removed.
+- Visible ordinal counters are removed from the Bespoke comparison cards, scroll journey, media caption, and selected commissions. The core stage titles and project names remain the hierarchy.
+- The shared light-site navigation, `/enquiry`, and `/models/bespoke` now use a restrained macOS-inspired material language: warm translucent glass, system sans typography, fully pill-shaped controls, continuous 24–84 px radii, soft layered shadows, and inset highlights. Glass is limited to navigation, the enquiry form/step overlay, compact labels, and CTAs; large architectural imagery and narrative typography remain visually dominant. Solid/translucent fallbacks preserve readability where backdrop filtering is unavailable. The dark Signature product stage remains intentionally separate.
+- The journey now uses four generated editorial images—land, brief, physical study model, and completed home—under `public/models/bespoke/journey-*-v2.webp`. They are narrative art direction, not project or construction evidence.
+- `Project N`, `Suite Luma`, and `Project K` use generated material-realism edits under `public/models/bespoke/*-v2.webp`. The edits preserve the supplied compositions as closely as the generation workflow allows, but remain visual prototypes rather than verified construction imagery. The three prior WebPs are preserved alongside them for provenance and reversal.
 
 ## Next production candidates
 
@@ -65,6 +79,9 @@ The current decision is to keep deterministic 3D rendering as an offline source 
 - Motion helpers: `src/components/models/forzaMotion.ts`
 - Main component tests: `src/components/models/ForzaExperience.test.tsx`
 - Styling: `src/components/models/ForzaExperience.module.css`
+- Bespoke route: `src/app/models/bespoke/page.tsx`
+- Bespoke narrative, comparison, scroll journey, commissions, and enquiry handoff: `src/components/models/BespokeExperience.tsx`
+- Bespoke styling: `src/components/models/BespokeExperience.module.css`
 
 ## Approval and spend rules
 

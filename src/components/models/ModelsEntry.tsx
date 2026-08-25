@@ -185,7 +185,7 @@ export default function ModelsEntry() {
           <div className={styles.signatureWash} />
           <PathContent
             number="01"
-            collection="The Vault"
+            collection="Signature Models"
             title="Signature"
             description="Eleven considered models. Clear specifications, known choices, and a home resolved before it reaches your land."
             action="Enter the collection"
@@ -219,7 +219,7 @@ export default function ModelsEntry() {
           <div className={styles.bespokeWash} />
           <PathContent
             number="02"
-            collection="The Studio"
+            collection="Bespoke"
             title="Bespoke"
             description="A one-of-one home shaped by the slope, light, trees, and the life you intend to place there."
             action="Begin a bespoke home"

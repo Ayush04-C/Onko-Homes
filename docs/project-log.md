@@ -1105,3 +1105,106 @@ Current V4 source frames are A00, A45, A90, A180, and A270 at 1672×941. Matchin
 The Signature hero and Explore Details specification panel received a focused spacing and typography audit. Prices previously rendered at utility-label scale, so the price is now gold and heavier in the hero metadata and receives a restrained highlighted row with 19–23 px responsive type in the specification card. Other specification values increased to 13 px, supporting labels to 10 px, and row heights/gaps were normalized for desktop and mobile. Gallery tabs, detail-header controls, note-card labels, and supporting feature copy also received small legibility increases without changing the existing obsidian/antique-gold visual language.
 
 Repository-wide release cleanup replaced the Journal raw home anchor with Next `Link`, used the existing About timeline identifier on its article, and replaced the Journal modal raw image with optimized Next `Image`. Repository-wide ESLint and all 16 Vitest tests pass. A Next.js 16.3.1 production build completes successfully, and live 1536×848 plus 390×844 screenshots confirm the commercial hierarchy and responsive spacing.
+
+## 2026-08-24 — Bespoke route hierarchy and scroll-authored narrative
+
+The user approved implementing the annotated Bespoke mock into the actual Models hierarchy. `/models/bespoke` now carries a dedicated black, ivory, and antique-gold experience, while the existing exterior product stage remains under `/models/signature`. The Models entry cards were relabelled `Signature Models` and `Bespoke` to make that hierarchy explicit; no Signature media or interaction behavior changed.
+
+The opening metadata table was removed. A prominent Signature-versus-Bespoke split now answers “Why Bespoke, not a model?” near the top. The redundant Input/Design/Outcome rows were also removed. The centerpiece is a pinned four-stage sequence—Land, Brief, Architecture, Original home—in which a gold progress line and arrow follow document scroll, the active narrative changes by stage, and three project images crossfade behind it. The page then moves through the retained Bespoke difference statement, selected commissions, and a final gold `Share your land and brief` link to `/enquiry`.
+
+The current Project N, Suite Luma, and Project K WebPs are optimized temporary layout images derived from existing assets and are explicitly not final approved renders. Live browser QA verified the scroll state at approximately 44 percent, where the arrow and `Interpret the brief` stage advanced together and the image had crossfaded. Desktop and 390×844 mobile layouts were checked; mobile had no horizontal overflow and reached the enquiry handoff cleanly. Repository-wide ESLint, TypeScript, all 16 Vitest tests, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-24 — Bespoke motion-performance pass
+
+At the user's request for substantially smoother animation, the Bespoke journey's 50 ms document polling and per-scroll React state updates were removed. Motion's `useScroll` now feeds a tuned damped spring; image opacity and scale, the gold progress line, and the arrow position derive directly from that shared Motion value. The arrow travels through a measured transform distance rather than animating layout position. React state changes only when crossing one of the four narrative stages, and AnimatePresence eases the stage copy between those boundaries. Journey images load eagerly to avoid a first-crossfade hitch, reduced-motion preference remains respected, and the live announcement is separated from overlapping visual exit/enter layers.
+
+Hydrated browser QA exercised Land, Brief, Architecture, and Original home at 1536×960, plus a 390×844 mobile midpoint. The arrow and line settled at the expected progress, image opacity changed continuously across overlaps, mobile remained free of horizontal overflow, and the console reported no warnings or errors. ESLint, TypeScript, all 16 Vitest tests, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-24 — Bespoke black-surface grain
+
+The user requested a faint texture and noise treatment for the black background. A seamless warm monochrome fractal grain was embedded directly in the Bespoke CSS and applied to the true-black page surface plus the softer-black comparison section. After live review, the first treatment was judged too faint at normal viewing distance; its luminance variation, warmth, and grain density were increased to a visible but still restrained final level. The treatment adds no external asset request and is excluded from project imagery and the antique-gold enquiry panel. Live browser review confirmed that the stronger texture does not reduce headline or body-copy contrast and produced no console warnings.
+
+## 2026-08-25 — Bespoke light architectural-paper palette
+
+At the user's request, the Bespoke page moved from a black editorial surround to a warm light-paper system. The hero, navigation, difference section, commission gallery, and comparison surround now use dark ink on warm paper with a recalibrated brown mineral grain. Gold text was darkened for legibility on paper, while a separate brighter gold remains scoped to the image journey.
+
+The comparison retains its black Signature card and antique-gold Bespoke card so the two paths remain unmistakable. The pinned journey remains dark and cinematic with ivory copy, and the final enquiry panel remains gold. Live browser QA confirmed the light hero, comparison contrast, dark journey copy/accent values, and zero console warnings.
+
+## 2026-08-25 — Bespoke Radian-inspired vertical scrollytelling
+
+At the user's direction, the Bespoke journey was changed from a horizontal arrow-and-stage rail to a vertical feature sequence inspired by the interaction cadence of Radian's product storytelling. This is an interaction reference only: the OKNO light-paper palette, typography, copy, project media, and page hierarchy remain original to the Bespoke route.
+
+The four chapter titles now travel vertically through a fixed focus mark. The centered chapter becomes fully legible while neighboring chapters fade, a slim gold line records overall progress, and a contained architectural frame remains pinned beside the narrative while its photographic layers crossfade and settle. The active supporting copy and media caption transition only at chapter boundaries. All continuous movement is derived from the same damped Motion spring using transform and opacity; no document polling or per-frame React state was introduced. A compact image-first mobile layout is included.
+
+Live desktop QA exercised the scroll sequence at the beginning, 34 percent, 67 percent, and 99 percent. The accessible stage announcement resolved respectively to Land, Brief, Architecture, and Original Home, and the expected image layer was visible at each checkpoint. Repository-wide ESLint and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Bespoke narrative and commission image-generation pass
+
+The user rejected the temporary Bespoke project renders as visually flat and requested appropriate imagery for all four journey stages plus more tactile project images. Seven new 16:9 assets were produced with the built-in image-generation workflow and integrated without overwriting the prior files.
+
+The journey is now an explicit visual progression: an untouched surveyed site for Land, a tactile tracing-paper and material table for Brief, a physical topographic study model for Architecture, and a buildable courtyard residence at blue hour for the Original Home. The shared art direction uses warm limestone, weathered bronze, dark umber, smoked olive, bone, natural shadow falloff, fine analog grain, and restrained architectural-editorial composition. No text or branding is baked into the imagery.
+
+Project N, Suite Luma, and Project K received separate material-realism edits using their prior local WebPs as strict reference targets. The prompts preserved building massing, openings, roof silhouettes, camera positions, and main landscape compositions while replacing flat CGI surfaces with nuanced stone, timber, bronze, glass, vegetation, water, and controlled dusk lighting. These remain generated visual prototypes and are not construction evidence.
+
+- Journey: `journey-land-v2.webp`, `journey-brief-v2.webp`, `journey-architecture-v2.webp`, `journey-original-v2.webp`
+- Commissions: `project-n-v2.webp`, `suite-luma-v2.webp`, `project-k-v2.webp`
+- Delivery: 1672×941 WebP, quality 88, stored under `public/models/bespoke/`
+- Source handling: built-in generation masters remain under the Codex generated-image store; prior project WebPs remain preserved and are no longer active
+
+Live browser review confirmed the Brief-stage crop inside the pinned media frame and the full-width Project N commission presentation. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry page editorial de-boxing
+
+The user supplied a contact-form reference and rejected the existing three bordered enquiry cards as too boxy. The page was reorganized into an editorial composition: a large process photograph on the left, the active form on the right, and a restrained three-part enquiry index above. The index is implemented as an accessible tablist with one active gold rule rather than three cards.
+
+The existing generated Bespoke brief image is reused as the process photograph. A live HTML caption overlays `Land → Brief → Proposition`, keeping all labels responsive and accessible rather than baking them into the image. The form fields now use open underline controls, the active enquiry receives its own typographic heading, and the submit action is the only solid control. The former decorative coordinate rails and animated blur were removed. The opening transition now uses transform and opacity only, and a reduced-motion fallback disables entrance choreography.
+
+The unverified promise of a response within one working day was removed and replaced with neutral routing language. Live browser QA confirmed the full desktop composition, the process-step overlay, and the Home-to-Developer tab switch with the correct field set. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry selector proportion correction
+
+The user clarified that the three enquiry choices should retain the boxed treatment and match the proportions of the supplied card screenshot. The prior thin editorial index was therefore replaced with three equal near-square cards at desktop. Each card uses a small gold number, a large serif title, generous upper spacing, and supporting copy in the lower half. Gaps and padding scale responsively; mobile cards release the square ratio and stack vertically.
+
+The semantic tablist behavior and the image-led form beneath the selector remain unchanged. Live browser review at 1280×720 confirmed equal card width and height, consistent gaps, aligned content, and a gold active border without layout shift. Repository-wide ESLint and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry field box correction
+
+The user explicitly rejected the underline-only form treatment and requested full boxes for every fillable entry. All enquiry inputs and selects now have complete rectangular borders, 58 px control height, visible interior padding, and a quiet white paper fill. Hover strengthens the border, while focus applies a full gold border and one-pixel outer focus ring. No underline-only entry treatment remains.
+
+Live browser review confirmed all six Home enquiry fields render as complete rectangles beside the process image. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry compact pill refinement
+
+The user rejected the large sharp-cornered form fields as visually cheap and requested smaller pill-shaped controls. Inputs and selects are now 48 px high with fully rounded ends, 18 px horizontal padding, a light paper fill, and the existing complete-border hover/focus treatment. Field spacing was reduced from 24 px to 18 px.
+
+The same soft-corner language now extends to the three enquiry cards and process image through restrained 20–32 px responsive radii; the approved square card proportions remain unchanged. Live browser review confirmed all six compact pills and the rounded image treatment at desktop scale. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry selector compaction
+
+The user reversed the oversized three-card selector after seeing its impact on page density. The square cards were removed and replaced with one compact wrapping row of three 42–44 px pill tabs containing only the enquiry number and title. Supporting copy remains once, beside the active form, instead of being repeated in the selector.
+
+Opening padding, headline scale, header-to-selector spacing, and selector-to-form spacing were all reduced. At the 1280×720 review viewport, the full selector plus the beginning of both image and form are now visible without scrolling. The Home-to-Developer pill switch was re-tested and loads the correct accessible field set. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry directional panel slide
+
+The three compact enquiry tabs now exchange the complete right-hand content set as one coordinated panel. Heading, supporting copy, fields, submit action, and routing note move together; later choices enter from the right and earlier choices enter from the left while the process image remains stationary. `AnimatePresence` uses `popLayout` so the outgoing and incoming states exchange without a blank layout pause, and the transition is limited to transform and opacity with a restrained 460 ms ease.
+
+Reduced-motion preference removes the horizontal travel and shortens the exchange to a stationary 120 ms fade. Live browser QA confirmed settled Home and Press content after backward and forward switches, and captured both transitions in flight. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Enquiry slide correction and counter reduction
+
+The user rejected the first directional transition because its 64 px travel was too subtle and the inherited page-entry `rise` keyframes made each newly mounted field begin a second delayed vertical animation. The complete field-level keyframe and delay system was deleted. Enquiry changes now use only one 780 ms horizontal transform: the incoming deck starts 115 percent beyond the form viewport while the outgoing deck travels 115 percent in the opposite direction. No opacity or child stagger participates, and reduced-motion preference switches the deck without travel.
+
+The three unnumbered selector pills moved from the shared row above both columns into the right form column directly above the fields. The active-form heading, explanatory copy, `01 / 03` counter, and routing note were removed. The process caption keeps only `Land`, `Brief`, and `Proposition` without ordinal numbers.
+
+Visible ordinal counters were also removed from the Bespoke comparison cards, four-stage journey rail, journey media caption, and commission captions. The redundant journey scroll instruction and final `Models / Bespoke / Enquire` breadcrumb were removed while the meaningful stage titles, descriptions, project names, comparison content, and CTA remain. Live browser QA captured the long form deck in flight, confirmed the correct Developer form after settling, and found no `01 / 04`-style counter patterns in the rendered Bespoke page. Repository-wide ESLint, TypeScript through the Next build, static route generation, and the Next.js 16.3.1 production build pass.
+
+## 2026-08-25 — Warm glass material system
+
+The user requested an Apple/macOS-like design language built from pill shapes, frosted glass, premium depth, and no sharp corners. The direction was translated into OKNO's existing warm paper, dark ink, and antique-gold palette rather than copying Apple branding or introducing cold blue glass.
+
+The shared light-site header now uses a stronger 30 px translucent material, saturation, layered ambient shadow, inset highlights, pill navigation states, and a dimensional gold CTA. `/enquiry` adds one frosted form surface, glass selector pills, pill inputs with inset highlights, a glass process-step overlay, and softened 28–42 px process imagery. The existing long horizontal form-deck animation remains unchanged.
+
+`/models/bespoke` now has a floating pill header, pill navigation and enquiry action, a glass scroll cue, independently rounded comparison cards, pill comparison links, a glass journey label, 26–40 px journey-media radii, a compact glass image caption, 28–44 px commission-image radii, and a rounded final handoff with a glass CTA. System UI fonts now support utility text while the existing Georgia serif remains the editorial architectural voice. Backdrop filtering is limited to compact or high-value surfaces; large imagery and editorial sections remain unboxed, and the separate dark Signature product stage is unchanged.
+
+Live browser QA confirmed readable contrast and corner continuity on the frosted enquiry surface, Bespoke hero navigation, comparison card, and journey frame. Repository-wide ESLint, TypeScript through the Next build, static route generation, the Next.js 16.3.1 production build, and whitespace validation pass.
