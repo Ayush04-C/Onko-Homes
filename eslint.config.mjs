@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party browser bundle copied verbatim for the static globe fallback.
+    "public/assets/vendor/**",
   ]),
 ]);
 
