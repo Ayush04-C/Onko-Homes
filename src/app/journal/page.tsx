@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Header from '@/components/Header/Header';
 import styles from '@/components/journal/Journal.module.css';
 import { Article, articles } from '@/components/journal/journalData';
@@ -67,7 +68,7 @@ export default function JournalPage() {
 
       <footer className={styles.footer}>
         <div><strong>OKNO</strong><br/><small>MODHOMES · DRAWN, THEN BUILT</small></div>
-        <a href="/">Back to OKNO →</a>
+        <Link href="/">Back to OKNO →</Link>
       </footer>
 
       <JournalModal article={selectedArticle} onClose={closeArticle} />

@@ -25,7 +25,12 @@ export default function JournalModal({ article, onClose }: Props) {
         <article className={styles.modalPanel}>
           <button className={styles.modalClose} onClick={onClose} aria-label="Close">×</button>
           <div className={styles.articleHero}>
-            <Image src={article.image} alt={article.title} fill sizes="min(1180px, 94vw)" />
+            <Image
+              src={article.image}
+              alt={article.title}
+              fill
+              sizes="(max-width: 700px) 94vw, 1180px"
+            />
             <div className={styles.articleHeroCopy}>
               <div className={styles.cardType}>{article.type}</div>
               <h2>{article.title}</h2>

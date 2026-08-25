@@ -19,16 +19,16 @@ export default function ProjectsPage() {
         <p style={{ fontSize: "clamp(15px, 1.25vw, 17px)", color: "var(--muted)", maxWidth: "720px", lineHeight: 1.85, marginTop: "18px" }}>
           Every entry here carries a name, a place, and a date — because an image without provenance is a render until proven otherwise.
         </p>
-        
+
         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", margin: "26px 0 40px" }}>
           <button style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", padding: "10px 18px", border: "1px solid var(--gold)", color: "var(--gold)", background: "none", cursor: "pointer", transition: "all .35s" }}>All</button>
           <button style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", padding: "10px 18px", border: "1px solid var(--line)", color: "var(--muted)", background: "none", cursor: "pointer", transition: "all .35s" }}>Residence</button>
           <button style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", padding: "10px 18px", border: "1px solid var(--line)", color: "var(--muted)", background: "none", cursor: "pointer", transition: "all .35s" }}>Hospitality</button>
           <button style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", padding: "10px 18px", border: "1px solid var(--line)", color: "var(--muted)", background: "none", cursor: "pointer", transition: "all .35s" }}>Export</button>
         </div>
-        
+
         <Globe />
-        
+
         <div style={{ marginTop: "50px" }}>
           {[
             { id: 1, type: "Hospitality", title: "Mehul Valley — 17 Units", loc: "Lonavala, MH", spec: "376–502 sq ft", year: "2024", img: "/assets/projects/project-highlands.webp" },
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
           ))}
           <div style={{ borderTop: "1px solid var(--line)" }} />
         </div>
-        
+
         <p style={{ fontFamily: "monospace", fontSize: "9px", color: "var(--muted)", marginTop: "26px", textTransform: "uppercase", letterSpacing: ".1em" }}>
           FULL ARCHIVE — 65 ENTRIES ON THE PRODUCTION SITE. FOUR SHOWN IN THIS DEMONSTRATION.
         </p>

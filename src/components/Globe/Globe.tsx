@@ -27,39 +27,40 @@ const marks: Mark[] = [
 export default function Globe() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   const [hoverIndex, setHoverIndex] = useState<number>(-1);
   const [previewStyles, setPreviewStyles] = useState({ left: '50%', top: '50%', tipX: '50%' });
-  
+
   useEffect(() => {
     const cv = canvasRef.current;
     if (!cv) return;
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    
+
     let W = 0, H = 0, R = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let raf: number;
-    let land: any = null;
-    
     const projection = d3.geoOrthographic().precision(0.35).clipAngle(90);
     const path = d3.geoPath(projection, ctx);
+    type GeoDatum = Parameters<typeof path>[0];
+    let land: GeoDatum | null = null;
     const sphere = { type: 'Sphere' as const };
     const graticule = d3.geoGraticule10();
-    
-    let rot = -78, tilt = -12, roll = -7.5;
+
+    let rot = -78, tilt = -12;
+    const roll = -7.5;
     const vel = 0.084;
     let drag = false, moved = false;
     let lx = 0, ly = 0;
     let localHover = -1;
     let chosen = -1;
-    let screen: any[] = [];
-    
+    let screen: Array<[number, number, boolean] | undefined> = [];
+
     fetch('/assets/geo/world.geojson')
       .then(r => r.json())
       .then(data => { land = data; })
       .catch(console.warn);
-      
+
     function size() {
       if (!cv) return;
       W = cv.clientWidth;
@@ -70,11 +71,11 @@ export default function Globe() {
       R = Math.min(H * 0.39, W * 0.285);
       projection.translate([W / 2, H / 2]).scale(R);
     }
-    
+
     function visible(m: Mark) {
       return d3.geoDistance([m.lng, m.lat], [-rot, -tilt]) < Math.PI / 2 - 0.015;
     }
-    
+
     function placePreview(idx: number) {
       const q = screen[idx];
       if (!q || !containerRef.current) return;
@@ -83,7 +84,7 @@ export default function Globe() {
       const tip = Math.max(14, Math.min(w - 14, w / 2 + (q[0] - x)));
       setPreviewStyles({ left: `${x}px`, top: `${q[1] - 31}px`, tipX: `${tip}px` });
     }
-    
+
     function showMark(idx: number) {
       if (idx < 0) {
         chosen = -1;
@@ -93,7 +94,7 @@ export default function Globe() {
       chosen = idx;
       setHoverIndex(idx);
     }
-    
+
     function pick(x: number, y: number) {
       let best = -1, bd = 20;
       screen.forEach((q, i) => {
@@ -103,19 +104,19 @@ export default function Globe() {
       });
       return best;
     }
-    
+
     function local(e: PointerEvent | MouseEvent) {
       if (!cv) return [0, 0];
       const b = cv.getBoundingClientRect();
       return [e.clientX - b.left, e.clientY - b.top];
     }
-    
+
     function down(e: PointerEvent) {
       drag = true; moved = false;
       lx = e.clientX; ly = e.clientY;
       if (cv && cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
     }
-    
+
     function move(e: PointerEvent) {
       if (drag) {
         const dx = e.clientX - lx, dy = e.clientY - ly;
@@ -132,7 +133,7 @@ export default function Globe() {
         showMark(hit);
       }
     }
-    
+
     function up(e: PointerEvent) {
       if (!drag) return;
       drag = false;
@@ -141,7 +142,7 @@ export default function Globe() {
         if (hit > -1) { localHover = hit; showMark(hit); }
       }
     }
-    
+
     function leave() {
       if (!drag) {
         localHover = -1;
@@ -149,7 +150,7 @@ export default function Globe() {
         if (chosen > -1) showMark(-1);
       }
     }
-    
+
     function key(e: KeyboardEvent) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
@@ -160,7 +161,7 @@ export default function Globe() {
       tilt = Math.max(-60, Math.min(60, -m.lat));
       showMark(localHover);
     }
-    
+
     function drawPin(x: number, y: number, active: boolean) {
       const s = active ? 1.16 : 1, top = y - 13 * s, wide = 7.5 * s, head = 8.5 * s;
       ctx!.save();
@@ -175,13 +176,13 @@ export default function Globe() {
       ctx!.bezierCurveTo(x + wide, y - 10 * s, x + 2 * s, y - 4 * s, x, y);
       ctx!.closePath();
       ctx!.fill();
-      
+
       ctx!.shadowColor = 'transparent';
       ctx!.fillStyle = '#FFF9F3';
       ctx!.beginPath();
       ctx!.arc(x, top - 2.5 * s, 3.25 * s, 0, Math.PI * 2);
       ctx!.fill();
-      
+
       ctx!.strokeStyle = 'rgba(255,255,255,.25)';
       ctx!.lineWidth = 1.1;
       ctx!.beginPath();
@@ -189,17 +190,17 @@ export default function Globe() {
       ctx!.stroke();
       ctx!.restore();
     }
-    
+
     function draw() {
       if (!drag && localHover < 0) rot += vel;
       projection.rotate([rot, tilt, roll]);
       ctx!.clearRect(0, 0, W, H);
-      
-      ctx!.beginPath(); path(sphere as any); ctx!.fillStyle = '#F1ECE3'; ctx!.fill();
+
+      ctx!.beginPath(); path(sphere); ctx!.fillStyle = '#F1ECE3'; ctx!.fill();
       ctx!.strokeStyle = 'rgba(160,132,92,.55)'; ctx!.lineWidth = 1.15; ctx!.stroke();
-      
-      ctx!.beginPath(); path(graticule as any); ctx!.strokeStyle = 'rgba(160,132,92,.17)'; ctx!.lineWidth = 0.65; ctx!.stroke();
-      
+
+      ctx!.beginPath(); path(graticule); ctx!.strokeStyle = 'rgba(160,132,92,.17)'; ctx!.lineWidth = 0.65; ctx!.stroke();
+
       if (land) {
         const gold = ctx!.createLinearGradient(W / 2 - R, H / 2 - R, W / 2 + R, H / 2 + R);
         gold.addColorStop(0, '#D7BA75');
@@ -208,7 +209,7 @@ export default function Globe() {
         ctx!.beginPath(); path(land); ctx!.fillStyle = gold; ctx!.fill();
         ctx!.strokeStyle = 'rgba(103,75,32,.52)'; ctx!.lineWidth = 0.55; ctx!.stroke();
       }
-      
+
       screen = [];
       marks.forEach((m, i) => {
         const q = projection([m.lng, m.lat]);
@@ -218,14 +219,15 @@ export default function Globe() {
         if (!front) return;
         drawPin(q[0], q[1], i === localHover);
       });
-      
-      if (chosen >= 0 && screen[chosen] && screen[chosen][2]) {
+
+      const chosenScreen = chosen >= 0 ? screen[chosen] : undefined;
+      if (chosenScreen?.[2]) {
         placePreview(chosen);
       }
-      
+
       raf = requestAnimationFrame(draw);
     }
-    
+
     size();
     cv.addEventListener('pointerdown', down);
     cv.addEventListener('pointermove', move);
@@ -235,9 +237,9 @@ export default function Globe() {
     cv.addEventListener('keydown', key);
     window.addEventListener('pointerup', up);
     window.addEventListener('resize', size);
-    
+
     draw();
-    
+
     return () => {
       cancelAnimationFrame(raf);
       cv.removeEventListener('pointerdown', down);
@@ -250,28 +252,28 @@ export default function Globe() {
       window.removeEventListener('resize', size);
     };
   }, []);
-  
+
   const m = hoverIndex >= 0 ? marks[hoverIndex] : null;
 
   return (
     <div className={styles.globewrap} ref={containerRef}>
-      <canvas 
+      <canvas
         ref={canvasRef}
-        id="globe" 
+        id="globe"
         className={styles.globe}
-        tabIndex={0} 
-        role="img" 
+        tabIndex={0}
+        role="img"
         aria-label="Rotating globe showing ten OKNO project locations. Drag to rotate, hover a red location marker to preview its project, or use the arrow keys while focused."
       />
-      
-      <aside 
-        className={`${styles.glPreview} ${m ? styles.on : ''}`} 
+
+      <aside
+        className={`${styles.glPreview} ${m ? styles.on : ''}`}
         style={{
-          left: previewStyles.left, 
+          left: previewStyles.left,
           top: previewStyles.top,
           '--tip-x': previewStyles.tipX
         } as React.CSSProperties}
-        aria-live="polite" 
+        aria-live="polite"
         aria-hidden={!m}
       >
         {m && (
@@ -289,7 +291,7 @@ export default function Globe() {
           </>
         )}
       </aside>
-      
+
       <div className={styles.glCap}>
         <span><b className={styles.live}>●</b> Hover a red point to explore</span>
         <span>Drag to rotate — arrow keys to browse</span>
